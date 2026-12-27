@@ -10,6 +10,12 @@ $$
 
 Choose three unit vectors in a plane at angles $0^\circ$, $120^\circ$ and $240^\circ$. Their sum is zero, so applying the same $M$ gives the required coupling. The dependence between the points is essential.
 
+## Preprint
+
+Liuning Peng, [*Three uniform copies of a symmetric convex body from one random matrix*](paper/main.pdf) (27 December 2026). The paper gives the Gaussian proof, a second construction using spherical rows, the sharp dimension bound and a criterion for unequal scales. The unequal-scale result and the spherical argument are outside the scope of the Lean files.
+
+[LaTeX source](paper/main.tex) · [Bibliography](paper/refs.bib) · [Citation metadata](CITATION.cff)
+
 ## Why three columns work
 
 For a positive definite matrix $Q$, lift the Gaussian $e^{-x^\top Qx}$ to a density on three columns,
@@ -37,6 +43,21 @@ The grid, orbit and simplex certificates in [data](data/) are exploratory exampl
 
 ## Verification
 
+To reproduce the preprint from the repository root, run the following commands with pdfLaTeX and BibTeX. The build uses a temporary directory so it leaves the checked-in PDF and the source tree untouched.
+
+```sh
+paper_work=$(mktemp -d) &&
+cp paper/main.tex paper/refs.bib "$paper_work/" &&
+(
+  cd "$paper_work" || exit 1
+  pdflatex -interaction=nonstopmode -halt-on-error main.tex &&
+    bibtex main &&
+    pdflatex -interaction=nonstopmode -halt-on-error main.tex &&
+    pdflatex -interaction=nonstopmode -halt-on-error main.tex &&
+    printf 'Built %s/main.pdf\n' "$paper_work"
+)
+```
+
 From the repository root, check the distribution with `shasum -a 256 -c SHA256SUMS.txt`. With Lean 4.33.1 and the pinned Mathlib environment already on the search path, check the standalone proof in a scratch directory.
 
 ```sh
@@ -61,6 +82,7 @@ The [submitted proof](https://github.com/lefttosolve2/open-math-agents/pull/3865
 - J. Kulhia gives explicit constructions for several families of distributions and convex bodies in [Zenodo 25421222](https://doi.org/10.5281/zenodo.25421222). Y. Shmalo proves a linear-in-dimension copy bound for general convex bodies in [Zenodo 25308811](https://doi.org/10.5281/zenodo.25308811).
 - R. Wang, [Current Open Questions in Complete Mixability, arXiv:1411.6190](https://arxiv.org/abs/1411.6190), Open Problem 5, concerns general convex bodies and the $d+1$ threshold. The three-copy result here assumes central symmetry.
 - For the inclusion–exclusion identity underlying the spherical route, credit K. Mészáros and A. Postnikov, [Branched polymers and hyperplane arrangements, Theorem 1, arXiv:0909.4547](https://arxiv.org/abs/0909.4547), and T. Helmuth, [Dimensional reduction for generalized continuum polymers, Corollary 13, arXiv:1605.09093](https://arxiv.org/abs/1605.09093). The spherical note derives the probability identity directly. The Lean submission uses the Gaussian route.
+- The cube bound uses the second-moment obstruction for spherical copulas in M. D. Perlman and J. A. Wellner, [Proposition 2.2](https://doi.org/10.3390/sym3030574).
 
 ## Authorship and license
 

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when using the results or Lean proofs."
+type: software
+title: "Three uniform copies of a symmetric convex body from one random matrix"
+authors:
+  - family-names: Peng
+    given-names: Liuning
+    orcid: "https://orcid.org/0009-0004-2819-1782"
+license: MIT
+repository-code: "https://github.com/Magicalliuning/symmetric-convex-body-three-copies"
+abstract: >-
+  A single random three-column matrix maps every fixed unit direction to a
+  uniform point of an origin-symmetric convex body. The repository contains
+  the preprint and Lean proofs of the common law, its sharp universal source
+  dimension, and zero-sum couplings for every number of copies at least two.
+keywords:
+  - complete mixability
+  - convex bodies
+  - couplings
+  - random matrices
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Three uniform copies of a symmetric convex body from one random matrix"
+  authors:
+    - family-names: Peng
+      given-names: Liuning
+      orcid: "https://orcid.org/0009-0004-2819-1782"
+  year: 2026
+  notes: "Preprint with accompanying Lean 4 formalizations."
+  url: "https://github.com/Magicalliuning/symmetric-convex-body-three-copies/blob/main/paper/main.pdf"

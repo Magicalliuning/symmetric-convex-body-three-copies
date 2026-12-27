@@ -1,0 +1,676 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,52,75}
+\definecolor{link}{RGB}{15,87,104}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdfauthor={Liuning Peng},
+  pdftitle={Three uniform copies of a symmetric convex body from one random matrix},
+  pdfsubject={Complete mixability and random linear maps},
+  pdfkeywords={convex bodies, complete mixability, coupling, Gaussian integrals, Lean}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sphere}{S^{2}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\mats}{\R^{d\times 3}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\repo}{https://github.com/Magicalliuning/symmetric-convex-body-three-copies}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.35em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Liuning Peng\quad$\vert$\quad Uniform copies of a symmetric convex body}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Three uniform copies of a symmetric\\[3pt]
+   convex body from one random matrix\par}
+  \vspace{12pt}
+  {\large Liuning Peng\par}
+  \vspace{4pt}
+  {\small \href{https://orcid.org/0009-0004-2819-1782}{ORCID 0009-0004-2819-1782}
+   \quad$\vert$\quad 27 December 2026\par}
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+For every origin-symmetric convex body $K\subset\R^d$ we construct a random
+$d\times3$ matrix $M$ such that $Mu$ is uniform on $K$ for every fixed
+unit vector $u\in\R^3$. Applying $M$ to the vertices of an equilateral
+triangle on the unit sphere gives three uniform points with sum zero.
+This answers Boulden's Open Problem~10.4 affirmatively. The proof lifts a
+Gaussian density to three columns. The determinant in the lift is affine
+in each rank-one perturbation, which preserves positivity through signed
+exponential approximations to closed strips. We also give a spherical
+construction for polytopes and show that three is the largest universal
+source dimension.
+\end{abstract}
+
+\section{A common law for all directions}\label{sec:main}
+
+Write $\nu_K=\Unif(K)$ for Lebesgue measure restricted to $K$ and
+divided by its volume $|K|$. A law is \emph{$n$-completely mixable} if
+$n$ random vectors with that law can have an almost surely constant sum.
+These copies may depend on each other. For a bounded law the constant must
+be $n$ times its mean, hence zero for $\nu_K$ when $K=-K$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge1$ and let $K=-K\subset\R^d$ be compact and convex with nonempty
+interior. There is a Borel probability measure $\mu$ on $\mats$ such that
+\begin{equation}\label{eq:directions}
+   (M\mapsto Mu)_\#\mu=\nu_K
+   \qquad\text{for every }u\in\sphere=\{v\in\R^3:\norm{v}=1\}.
+\end{equation}
+\end{theorem}
+
+Here $T_\#\mu$ denotes the pushforward of $\mu$ by $T$. The \emph{same}
+matrix law works for all directions. For example, the three unit vectors
+\begin{equation}\label{eq:triangle}
+ u_1=e_1,\qquad u_2=-\tfrac12e_1+\tfrac{\sqrt3}{2}e_2,\qquad
+ u_3=-\tfrac12e_1-\tfrac{\sqrt3}{2}e_2
+\end{equation}
+are $120^\circ$ apart and sum to zero. Thus $X_i=Mu_i$ has law $\nu_K$
+for each $i$, and $X_1+X_2+X_3=0$ for every realization of $M$.
+This resolves the question for $d\ge5$ posed by Boulden
+\cite[Open Problem~10.4]{boulden} and stated in Lean by
+\texttt{@nlhoahiep} for Open Math Agents \cite{oma}. The lower bound on
+$d$ is unnecessary.
+
+\subsection*{Relation to earlier work}
+Boulden gave a planar construction \cite{boulden-planar} and reported
+computer-assisted proofs for three copies in dimensions three and four
+\cite{boulden}. His result for at least four copies in higher dimensions
+uses a section representation based on Lin, Liu and Xiong
+\cite[Theorem~3.3]{llx}. The obstruction in
+\cite[Proposition~10.1]{boulden} concerns a weighted planar reduction.
+Here we impose the defining strips directly in the ambient space.
+
+Wang \cite[Open Problem~5]{wang} asks about \emph{all} convex bodies and
+all $n\ge d+1$. For $d\ge3$ the three-copy question lies below that
+threshold and assumes symmetry. Kulhia \cite[Corollary~44]{kulhia} gives explicit mixes for simplices,
+and Shmalo \cite[Theorem~1.1]{shmalo}
+obtains a sufficient bound $n\ge Cd$ for an absolute constant $C$.
+We use symmetry to obtain two-sided strips. Wang's question for
+nonsymmetric bodies lies beyond this argument.
+
+\subsection*{Proof strategy}
+Two extra Gaussian columns turn the normalizing factor into a first power
+of a determinant. This is the reason for three columns. We first establish
+a criterion for prescribing marginals on a compact space, then use the
+determinant to verify its positivity condition. We apply the criterion
+both to the space of zero-sum triples and to a space of matrices. The
+second application imposes all the directional constraints at once.
+
+\section{Positive representation on compact spaces}\label{sec:rep}
+
+\begin{lemma}\label{lem:representation}
+Let $T$ be a nonempty compact metric space, $D$ a real vector space,
+$A:D\to C(T,\R)$ and $I:D\to\R$ linear. Suppose $Aw=1$ and $I(w)=1$
+for some $w\in D$. If
+\begin{equation}\label{eq:positive}
+  Av\ge0\ \text{on }T \quad\Longrightarrow\quad I(v)\ge0 ,
+\end{equation}
+there is a Borel probability $\rho$ on $T$ with
+$\int_T Av\,d\rho=I(v)$ for every $v\in D$.
+\end{lemma}
+
+\begin{proof}
+If $Av=0$, applying \eqref{eq:positive} to $v$ and $-v$ gives $I(v)=0$.
+Thus $L(Av)=I(v)$ is well defined on the range of $A$. Positivity and
+$L(1)=1$ imply $|L(g)|\le\norm{g}_\infty$ there, so $L$ has norm one.
+Extend it by the real Hahn--Banach theorem to a norm-one functional
+$\bar L$ on $C(T,\R)$. For $0\le g\le1$ we have
+$\bar L(g)=1-\bar L(1-g)\ge0$ since $\norm{1-g}_\infty\le1$.
+Scaling proves positivity. The Riesz representation theorem gives a
+positive measure of mass $\bar L(1)=1$.
+\end{proof}
+
+For the body $K$ in Theorem~\ref{thm:main}, let
+\[
+ Z_K=\{(x_1,x_2,x_3)\in K^3:x_1+x_2+x_3=0\}.
+\]
+It is closed in $K^3$ and contains $(0,0,0)$ by convexity and symmetry.
+
+\begin{proposition}[A single test for three copies]\label{prop:triples}
+A probability $\nu$ on $K$ has a coupling of three copies supported on
+$Z_K$ if and only if every $f\in C(K,\R)$ satisfies
+\begin{equation}\label{eq:single}
+  \left[\ \sum_{i=1}^3 f(x_i)\ge0\ \text{on }Z_K\ \right]
+       \quad\Longrightarrow\quad \int_K f\,d\nu\ge0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Integration against a coupling gives necessity. Conversely, on
+$D=C(K,\R)^3$ define
+\[
+ A(f_1,f_2,f_3)(x_1,x_2,x_3)=\sum_{i=1}^3 f_i(x_i),\qquad
+ I(f_1,f_2,f_3)=\sum_{i=1}^3\int_K f_i\,d\nu .
+\]
+If the displayed sum defining $A$ is nonnegative on $Z_K$, add the
+inequalities for the three cyclic permutations of a triple. This is
+exactly the premise of \eqref{eq:single} for $f=f_1+f_2+f_3$. Hence
+$I\ge0$ on these tests. Taking $w=(1,0,0)$ in
+Lemma~\ref{lem:representation} gives a probability on $Z_K$. Setting all
+but one $f_i$ equal to zero identifies each marginal with $\nu$.
+\end{proof}
+
+\section{The Gaussian lift}\label{sec:gaussian}
+
+We use $dx$ for Lebesgue measure on $\R^d$ and $dM=dx\,dy\,dz$ for
+Lebesgue measure on matrices $M=[\,x\ y\ z\,]\in\mats$. For a real
+symmetric positive definite matrix $Q$ put
+\begin{equation}\label{eq:gaussian}
+ g_Q(x)=e^{-x\trans Qx},\qquad
+ G_Q(M)=\pi^{-d}\det(Q)\,e^{-\tr(QMM\trans)} .
+\end{equation}
+These are unnormalized densities. The first-column marginal of $G_Q$
+is $g_Q$. Indeed, diagonalizing $Q$ and scaling the coordinates gives
+\[
+ \int_{\R^d} e^{-y\trans Qy}\,dy
+ =\frac{\pi^{d/2}}{\sqrt{\det Q}},
+\]
+where the one-dimensional integral follows by squaring it and using
+polar coordinates in the plane. The integrals over $y$ and $z$ together
+cancel $\pi^{-d}\det Q$. Right multiplication of $M$ by an orthogonal
+matrix fixes $MM\trans$ and preserves $dM$ by acting orthogonally on
+each row. Taking such a matrix with first column $u$ gives, for every
+bounded Borel $\phi:\R^d\to\R$,
+\begin{equation}\label{eq:projection}
+ \int_{\mats} \phi(Mu)G_Q(M)\,dM
+     =\int_{\R^d}\phi(x)g_Q(x)\,dx
+     \qquad(u\in\sphere).
+\end{equation}
+
+Call bounded real Borel tests $F$ on $\R^d$ and $H$ on $\mats$
+\emph{matched} if
+\begin{equation}\label{eq:matched}
+    \int_{\R^d} Fg_Q\,dx=\int_{\mats}HG_Q\,dM
+    \quad\text{for every }Q\succ0.
+\end{equation}
+Equation~\eqref{eq:projection} provides examples. Finite real linear
+combinations of matched pairs remain matched.
+
+\subsection{A finite product of strip cutoffs}
+
+Fix $\eps>0$ and $v_1,\ldots,v_m\in\R^d$. For each $j$ let
+\[
+ h_j(t)=\sum_{k=1}^{r_j}c_{jk}e^{-\lambda_{jk}t},\quad
+ c_{jk}\in\R,\quad\lambda_{jk}\ge0,\qquad
+ h_j(t)>0,\quad -h_j'(t)\ge0 \quad(t\ge0).
+\]
+The coefficients can have either sign. Define
+\[
+ f_\eps(x)=e^{-\eps\norm{x}^2}\prod_{j=1}^m h_j((v_j\trans x)^2),
+ \qquad s_j=s_j(M)=\norm{M\trans v_j}^2 .
+\]
+
+\begin{lemma}[Positive lift]\label{lem:lift}
+The function
+\begin{equation}\label{eq:lift}
+ G_\eps(M)=
+ \frac{e^{-\eps\tr(MM\trans)}}{\pi^d}
+ \left(\prod_{j=1}^m h_j(s_j)\right)
+ \det\!\left(\eps I_d+\sum_{j=1}^m
+             \frac{-h'_j(s_j)}{h_j(s_j)}v_jv_j\trans\right)
+\end{equation}
+is nonnegative and integrable. For every matched pair $(F,H)$,
+\[
+   \int_{\R^d}F(x)f_\eps(x)\,dx
+      =\int_{\mats}H(M)G_\eps(M)\,dM .
+\]
+In particular, $G_\eps\,dM$ has marginal $f_\eps\,dx$ in every unit
+direction.
+\end{lemma}
+
+\begin{proof}
+Expand the product defining $f_\eps$. For each multi-index
+$\mathbf{k}=(k_1,\ldots,k_m)$ the Gaussian precision matrix is
+\[
+ Q_{\mathbf{k}}=\eps I_d+\sum_{j=1}^m\lambda_{jk_j}v_jv_j\trans\succ0 .
+\]
+By \eqref{eq:matched} the corresponding lift is
+$\sum_{\mathbf{k}}(\prod_j c_{jk_j})G_{Q_{\mathbf{k}}}$.
+This finite signed sum is absolutely integrable term by term.
+To see its sign, set
+\[
+ D(t_1,\ldots,t_m)=
+       \det\!\left(\eps I_d+\sum_{j=1}^m t_jv_jv_j\trans\right).
+\]
+For any square matrix $B$, $\det(B+t vv\trans)$ is affine in $t$.
+In the column expansion every term using two or more columns of
+$vv\trans$ vanishes since those columns are proportional. Hence $D$ is
+affine in each variable separately.
+
+For fixed $M$ factor out $\pi^{-d}e^{-\eps\tr(MM\trans)}$ from the
+signed sum. What remains is
+\[
+ \sum_{\mathbf{k}}D(\lambda_{1k_1},\ldots,\lambda_{mk_m})
+            \prod_{j=1}^m c_{jk_j}e^{-\lambda_{jk_j}s_j}.
+\]
+For an affine polynomial $P$ we have
+\begin{equation}\label{eq:affine}
+ \sum_k c_{jk}e^{-\lambda_{jk}s}P(\lambda_{jk})
+      =h_j(s)\,P\!\left(\frac{-h_j'(s)}{h_j(s)}\right).
+\end{equation}
+It suffices to check $P(t)=1$ and $P(t)=t$, which give the sum and
+its negative derivative. Apply \eqref{eq:affine} successively to all
+variables of $D$. This gives \eqref{eq:lift} exactly. Each ratio is
+nonnegative, so the matrix inside the determinant dominates $\eps I_d$.
+The sign follows. Finally apply \eqref{eq:projection} to identify the
+marginals.
+\end{proof}
+
+With $m'$ columns the corresponding Gaussian factor would be
+$(\det Q)^{(m'-1)/2}$ up to a constant. For $m'=3$ the affine identity
+\eqref{eq:affine} handles each rank-one update with just two quantities,
+the cutoff and its first derivative.
+
+\subsection{Closed strips and the three limits}
+
+\begin{proposition}[Transfer of positivity]\label{prop:transfer}
+For a matched pair $(F,H)$ with $H\ge0$ on $\mats$ and a body $K$ as in
+Theorem~\ref{thm:main}, one has $\int_K F(x)\,dx\ge0$.
+\end{proposition}
+\begin{proof}
+\emph{First, impose finitely many closed strips.}
+For integers $n\ge1$ put
+\[
+ N_n=1+\lceil e^{n^2+n}\rceil,\qquad
+ h_n(t)=1-(1-e^{-n^2t})^{N_n}\qquad(t\ge0).
+\]
+The binomial theorem gives a finite exponential sum. It lies in $(0,1]$,
+and $-h_n'(t)=N_n n^2e^{-n^2t}(1-e^{-n^2t})^{N_n-1}\ge0$.
+For $0\le t\le1$,
+\[
+ 1-h_n(t)\le \exp(-N_n e^{-n^2t})\le\exp(-e^n).
+\]
+For $t>1$ the bound $1-(1-a)^N\le Na$ for $0\le a\le1$ gives
+\[
+ h_n(t)\le N_n e^{-n^2t}\le 3\exp\bigl(n-n^2(t-1)\bigr)\longrightarrow0.
+\]
+Thus $h_n\to\ind_{[0,1]}$ pointwise, including at the endpoint $1$.
+For $S(v)=\{x:|v\trans x|\le1\}$ and $P=\bigcap_{j=1}^m S(v_j)$,
+use $h_n$ in every factor of Lemma~\ref{lem:lift}. The right integral
+is nonnegative. On the left,
+$\norm{F}_\infty e^{-\eps\norm{x}^2}$ is an integrable majorant. Dominated
+convergence gives
+\begin{equation}\label{eq:strip}
+     \int_P F(x)e^{-\eps\norm{x}^2}\,dx\ge0 .
+\end{equation}
+This works even for unbounded $P$. No convergence of matrix densities
+is required.
+
+\emph{Second, take a countable intersection.}
+If a ball about $a$ lies in $K$, its reflection about the origin does
+too, and their midpoints contain a ball about $0$. For $x\notin K$ take
+a nearest point $y\in K$ and $w=x-y$. Minimizing squared distance along
+each segment $[y,z]$ in $K$ gives $w\trans(z-y)\le0$. Consequently
+\[
+ 0<b:=\max_{z\in K} w\trans z=w\trans y<w\trans x .
+\]
+Symmetry gives $|w\trans z|\le b$ throughout $K$. The open complement
+of $S(w/b)$ therefore contains $x$ and misses $K$. These complements
+cover $K^c$. Second countability gives a countable subcover, so
+$K=\bigcap_{j\ge1}S(v_j)$. Apply \eqref{eq:strip} to successive finite
+intersections. Their indicators decrease to $\ind_K$. The same Gaussian
+majorant gives \eqref{eq:strip} with $K$ in place of $P$.
+
+\emph{Third, remove the Gaussian.}
+Let $\eps\downarrow0$ in the last inequality. The majorant is now
+$\norm{F}_\infty\ind_K$, integrable because $|K|<\infty$. Dominated
+convergence proves the claim.
+\end{proof}
+
+\section{From positive tests to a common matrix law}\label{sec:common}
+
+\subsection{The zero-sum triple directly}
+
+Take $f\in C(K,\R)$ satisfying the premise of \eqref{eq:single}, set
+$C=\norm{f}_\infty$, and extend it to a bounded Borel function $F$ by
+putting $F=2C$ on $K^c$. On any zero-sum triple in $\R^d$ we have
+$\sum_i F(x_i)\ge0$. Indeed, if one point lies outside $K$, its
+contribution compensates for the two possible contributions of $-C$.
+Using the directions in \eqref{eq:triangle}, put
+\[
+    H(M)=\tfrac13\sum_{i=1}^3 F(Mu_i).
+\]
+The three arguments sum to zero for every $M$, so $H\ge0$.
+Equation~\eqref{eq:projection} shows that $(F,H)$ is matched.
+Proposition~\ref{prop:transfer} gives
+$\int_K f\,d\nu_K=|K|^{-1}\int_K F\,dx\ge0$. By
+Proposition~\ref{prop:triples} a probability on $Z_K$ with the required
+three marginals exists. This proves the three-copy assertion using only
+the three specified directions.
+
+\subsection{All directions simultaneously}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $T=\{M\in\mats:Me_\ell\in K,\ 1\le\ell\le3\}$, a compact space
+canonically identified with $K^3$. Let $D$ consist of all finite real
+linear combinations of the pairs
+\[
+      (x\mapsto\phi(x),\, M\mapsto\phi(Mu)),\qquad
+      \phi\in C_b(\R^d,\R),\quad u\in\sphere .
+\]
+Each pair $(F,H)\in D$ is matched, and $H$ is continuous. Define
+\[
+       A(F,H)=H|_T,\qquad I(F,H)=\int_K F\,d\nu_K .
+\]
+The pair of constant functions $(1,1)$ provides the normalization of
+Lemma~\ref{lem:representation}.
+
+Suppose $H\ge0$ on $T$. For $J=\norm{H}_\infty\ind_{K^c}$ consider
+\[
+     \widetilde H(M)=H(M)+\sum_{\ell=1}^3 J(Me_\ell),\qquad
+     \widetilde F=F+3J .
+\]
+Every matrix outside $T$ has an offending column, so
+$\widetilde H\ge0$ everywhere. The added terms are bounded Borel tests,
+hence \eqref{eq:projection} shows that $(\widetilde F,\widetilde H)$
+is matched even though it need not belong to $D$. By
+Proposition~\ref{prop:transfer},
+\[
+    |K|\,I(F,H)=\int_K F\,dx=\int_K\widetilde F\,dx\ge0 .
+\]
+Lemma~\ref{lem:representation} now gives a single probability on $T$.
+Regard it as a matrix law $\mu$ by inclusion. Testing each generating
+pair yields $\int\phi(Mu)\,d\mu(M)=\int\phi\,d\nu_K$ for every $u$
+and every bounded continuous $\phi$. These tests determine the law on $\R^d$, proving~\eqref{eq:directions}.
+\end{proof}
+
+For this law, almost surely $M$ maps the entire Euclidean unit ball into
+$K$. Indeed, intersect the full-measure events $Mu\in K$ for a countable
+dense set of directions, then use continuity and closedness to cover
+$\sphere$. Convexity fills the ball. For $d>3$ each image has dimension at most three, yet each
+directional marginal is full-dimensional.
+
+\section{Copy counts, scales and the dimension bound}\label{sec:sharp}
+
+\begin{corollary}\label{cor:counts}
+For every integer $n\ge2$, $\nu_K$ is $n$-completely mixable.
+\end{corollary}
+\begin{proof}
+For $n=2r$ take $r$ antipodal pairs on $\sphere$. For $n=2r+3$ take
+\eqref{eq:triangle} and append $r$ antipodal pairs. In each case the
+directions sum to zero. Applying the same random matrix to all of them
+gives the required copies. Directions may be repeated.
+\end{proof}
+
+The argument also allows unequal scales. Kulhia \cite[Theorem~51 and Lemma~53]{kulhia}
+uses closed polygons to construct joint mixes, in particular for balls
+and their products. The common matrix provides the following version
+for every symmetric body.
+
+\begin{corollary}\label{cor:scales}
+Fix $a_i\in\R^d$ and $r_i\ge0$ for $1\le i\le n$. The laws of
+$a_i+r_iX$ with $X\sim\nu_K$ admit a coupling with constant sum if and
+only if $2\max_i r_i\le\sum_i r_i$.
+\end{corollary}
+\begin{proof}
+Subtract the means. The sum must now be zero. Each centered vector has
+$L^2$ norm $r_i(\E\norm{X}^2)^{1/2}$, and the common factor is positive.
+The triangle inequality bounds each scale by the sum of the others.
+
+Conversely, the attainable lengths of the sum of planar vectors of
+lengths $r_1,\ldots,r_k$ form the interval
+$[\max(0,2m_k-s_k),s_k]$, with $m_k=\max_{i\le k}r_i$ and
+$s_k=\sum_{i\le k}r_i$. To see this, start with $k=1$. Appending a
+vector of length $r$ to a resultant of length $t$ gives every length
+from $|t-r|$ to $t+r$ by varying the angle. As $t$ varies over the old
+interval these lengths form an interval by continuity on a connected
+rectangle. Its endpoints are the distance of $r$ from the old interval
+and $s_k+r$, which gives the formula by induction. Hence we may choose
+planar vectors $w_i$ of lengths $r_i$ with sum zero and regard them as
+vectors in $\R^3$. The variables $a_i+Mw_i$ have the desired laws by
+\eqref{eq:directions}, with zero scales interpreted as point masses.
+Their sum is $\sum_i a_i$.
+\end{proof}
+
+\begin{proposition}[Sharp universal source dimension]\label{prop:sharp}
+For each $d\ge1$, the largest integer $m$ for which every such $K$
+admits a random $d\times m$ matrix with uniform image in every unit
+direction of $\R^m$ is three.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:main} gives $m=3$. For the upper bound take
+$K=[-1,1]^d$ and let $R\in\R^m$ be the first row of a proposed matrix.
+For every unit vector $u$, $R\cdot u$ is uniform on $[-1,1]$.
+Intersecting the events $|R\cdot u|\le1$ over a countable dense subset
+of the unit sphere and using continuity gives $\norm{R}\le1$ almost
+surely. On the other hand,
+\[
+   1\ge \E\norm{R}^2
+    =\sum_{j=1}^m \E R_j^2
+    =\frac{m}{2}\int_{-1}^{1}t^2\,dt=\frac m3 .
+\]
+Thus $m\le3$.
+\end{proof}
+
+This is the row version of the spherical copula obstruction of Perlman
+and Wellner \cite[Proposition~2.2]{perlman-wellner}. In fact all
+one-dimensional projections determine a law, so the law of $R$ is
+rotation invariant. The bound concerns the number of columns. As
+Corollary~\ref{cor:counts} shows, the number of copies is unbounded.
+
+\section{A spherical construction for polytopes}\label{sec:sphere}
+
+There is a second way to account for the two extra columns. Combine them
+into one complex vector and recover their conditional distribution by
+sampling phases. We give the connection to branched polymers explicitly,
+then verify the phase identity by Gaussian integration.
+
+\subsection{The phase identity and its provenance}
+
+Let $A$ be a real $m\times d$ matrix of rank $d$ whose rows $a_j$ are
+nonzero and pairwise nonparallel. Write $E=\{1,\ldots,m\}$ and let
+$\B$ consist of the $d$-element sets $I\subseteq E$ for which the row
+submatrix $A_I$ is invertible. Use increasing index order within $I$.
+Fix $s\in(0,\infty)^m$. For each $I\in\B$, solve for $z_I\in\C^d$ by
+\[
+    a_i z_I=\sqrt{s_i}\,e^{\mathrm i\theta_i}\quad(i\in I),
+\]
+where the phases are independent and uniform on $[0,2\pi)$. Define
+\[
+ p_I(s)=\Prob\bigl\{|a_jz_I|^2\le s_j\text{ for every }j\in E\setminus I\bigr\}.
+\]
+The identity needed below is
+\begin{equation}\label{eq:phase}
+                      \sum_{I\in\B}p_I(s)=1 .
+\end{equation}
+
+The inclusion--exclusion argument behind \eqref{eq:phase} belongs to
+the branched-polymer literature. We credit M\'esz\'aros and Postnikov
+\cite[Theorem~1]{mp} for the arrangement volume formula and Helmuth
+\cite[Corollary~13]{helmuth} for the corresponding projection identity
+with an alternating sum over spanning subfamilies. To make the sign
+convention clear, for a spanning $J\subseteq E$ write
+\[
+ B(J)=\sum_{\substack{I\in\B\\ I\subseteq J}}
+   \Prob\bigl\{|a_jz_I|^2>s_j\text{ for all }j\in J\setminus I\bigr\}.
+\]
+This is the connected polymer volume for the complexified arrangement
+of the rows in $J$ with radii $\sqrt{s_j}$, divided by $(2\pi)^d$.
+By the volume formula and the subset expansion of the characteristic
+polynomial,
+\[
+ B(J)=(-1)^d\chi_J(0)
+      =\sum_{\substack{L\subseteq J\\\operatorname{rank} A_L=d}}
+          (-1)^{|L|-d}.
+\]
+The exterior constraints in $B(J)$ are the complements of our interior
+constraints. Inclusion--exclusion, first for each $I$ and then summing
+over $I$, gives
+\[
+ \sum_{I\in\B}p_I(s)
+  =\sum_{J\text{ spanning}}(-1)^{|J|-d}B(J)
+  =\sum_{L\text{ spanning}}\ \sum_{L\subseteq J\subseteq E}
+              (-1)^{|J|-|L|}=1 .
+\]
+Only $L=E$ survives. Thus the interior version follows from the earlier
+exterior formula. Boundary ties have probability zero, as verified below.
+
+\subsection{A direct verification for every positive radius vector}
+
+Independently give the coordinates $s_j$ exponential laws with arbitrary
+rates $\lambda_j>0$, also independent of the phases. Set
+$\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_m)$ and
+$Q=A\trans\Lambda A\succ0$. For $i\in I$ the complex variable
+$\sqrt{s_i}e^{\mathrm i\theta_i}$ has density
+$(\lambda_i/\pi)e^{-\lambda_i|w|^2}$ with respect to planar area, by
+polar coordinates. Changing from $w=A_Iz$ to $z$ contributes
+$|\det A_I|^2$, one factor for the real part and one for the imaginary
+part. Given $z$, each remaining constraint has probability
+$e^{-\lambda_j|a_jz|^2}$. Consequently
+\begin{align*}
+ \E_\lambda p_I(s)
+   &=\frac{|\det A_I|^2\prod_{i\in I}\lambda_i}{\pi^d}
+      \int_{\C^d}\exp\!\left(-\sum_{j=1}^m\lambda_j|a_j z|^2\right)\,dz\\
+   &=\frac{|\det A_I|^2\prod_{i\in I}\lambda_i}{\det Q}.
+\end{align*}
+The last equality uses two real Gaussian integrals. Cauchy--Binet for
+$\Lambda^{1/2}A$ says that the numerators sum to $\det Q$.
+
+Write $D(s)=\sum_I p_I(s)-1$. Thus $\E_\lambda D=0$ for all rate
+vectors. Taking $\lambda_j=k_j+1$ for integers $k_j\ge0$, cancelling
+the rate factors and changing variables to $t_j=e^{-s_j}$ gives
+\[
+     \int_{(0,1)^m}D(-\log t)\prod_j t_j^{k_j}\,dt=0,
+\]
+where the logarithm is taken coordinatewise. By uniform polynomial
+approximation on the closed cube and boundedness of $D$, this also holds
+with any continuous function on the cube in place of the monomial.
+
+We need the identity at every positive $s$, since the radii below vary
+on a lower-dimensional set. For $j\notin I$, the row $a_j A_I^{-1}$
+has at least two nonzero coefficients by nonparallelism. Hence $a_jz_I$
+is a sum of at least two independent uniform phases with nonzero fixed
+lengths. After singling out one term, the sum of the others is almost
+surely nonzero, as is seen by conditioning on all but one of those
+others. For any fixed nonzero remainder, at most two angles of the
+singled-out term can give $|a_jz_I|^2=s_j$. This proves the assertion
+about ties. There are finitely many constraints, so bounded convergence
+on the phase torus shows that $p_I$ is continuous at every positive
+$s$. If $D$ were nonzero somewhere, a nonnegative continuous test
+supported in a small open ball of constant strict sign in $(0,1)^m$
+would contradict the integral identity. This proves \eqref{eq:phase}
+pointwise.
+
+\subsection{From the phases to spherical rows}
+
+Write a bounded symmetric polytope with interior as
+$P=\{x:|a_jx|\le b_j,\ j\in E\}$, $b_j>0$. Combine parallel constraints
+by retaining the tightest strip. Boundedness implies full row span.
+For each basis $I$ take independent uniform vectors $U_i$ on $\sphere$
+and define a real matrix $M_I$ and an event $E_I$ by
+\[
+   a_i M_I=b_i U_i\trans\quad(i\in I),\qquad
+   E_I=\{\norm{a_jM_I}\le b_j\ \text{for all }j\notin I\}.
+\]
+On Borel sets $D\subseteq\mats$ put
+\begin{equation}\label{eq:spherical}
+ \Xi(D)=\sum_{I\in\B}\frac{2^d\prod_{i\in I}b_i}{|\det A_I|}
+                   \Prob\{M_I\in D,\ E_I\}.
+\end{equation}
+We keep the mass of each event $E_I$ without conditioning on it.
+This matters because the event probabilities can differ or vanish. The sphere laws and row
+norms make $\Xi$ invariant under right orthogonal transformations.
+
+To compute the first marginal, parametrize a sphere point by
+\[
+ U=(T,\sqrt{1-T^2}\cos\theta,\sqrt{1-T^2}\sin\theta).
+\]
+The area element is $dT\,d\theta$, so $T$ is uniform on $[-1,1]$ and
+independent of the uniform phase. For $x=M_Ie_1$ the change of variables
+$a_ix=b_iT_i$ gives the density $|\det A_I|/(2^d\prod_{i\in I} b_i)$
+on the strips indexed by $I$, precisely cancelling the prefactor in
+\eqref{eq:spherical}.
+
+For $x\in\operatorname{int}P$ put $s_j(x)=b_j^2-(a_jx)^2>0$.
+Combining the other columns as $z=M_Ie_2+\mathrm i M_Ie_3$ gives
+$a_i z=\sqrt{s_i(x)}e^{\mathrm i\theta_i}$ for $i\in I$. At fixed $x$
+the event $E_I$ therefore has phase probability $p_I(s(x))$.
+Outside $P$ no accepted matrix can have first column $x$. The boundary
+lies in finitely many hyperplanes, and restricting a measure to an event
+preserves absolute continuity of this marginal. By Fubini the resulting
+first-column density is $\ind_P$ almost everywhere by \eqref{eq:phase}.
+Thus $\Xi(\mats)=|P|$, and $\Xi/|P|$ has the desired projections.
+
+For general $K$, start the strip intersection in
+Proposition~\ref{prop:transfer} with a bounding coordinate box and call
+the decreasing polytopes $P_k$. Their volumes converge to $|K|>0$, and
+$\nu_{P_k}$ tends weakly to $\nu_K$ by dominated convergence. The three
+columns lie in the fixed box, so the matrix laws have a weakly convergent
+subsequence by compactness. For every fixed $u$, the map $M\mapsto Mu$
+is continuous. Pushing forward that same subsequence identifies every
+directional marginal of its limit with $\nu_K$. This completes the
+second proof.
+
+\section{Formalization and provenance}\label{sec:lean}
+
+The \href{\repo}{companion repository} contains the Lean~4.33.1 sources
+and a \href{\repo/blob/main/docs/REPRODUCE.md}{verification guide} for
+Mathlib revision \code{0df444a3}. The two principal developments are
+compiled separately.
+
+\begin{itemize}
+\renewcommand{\labelitemi}{$\bullet$}
+\raggedright
+\item \href{\repo/blob/main/lean/FinanceSolution.lean}{\code{FinanceSolution.lean}} proves the compact triple criterion and
+the direct Gaussian argument. The theorem \code{FinanceProof.all\_dimensions}
+has no lower dimension restriction. The wrapper
+\code{FinanceSym3.solution} states the original $d\ge5$ quantifiers.
+The \href{https://github.com/lefttosolve2/open-math-agents/pull/386539}{Open Math Agents submission, PR~\#386539},
+uses the upstream statement's type for \code{OMA.solution}.
+\item \href{\repo/blob/main/lean/FinanceDirections.lean}{\code{FinanceDirections.lean}} models a direction by three real
+coefficients whose squares sum to one. The theorem
+\code{FinanceDirections.all\_directions} gives the common law, and
+\code{finite\_directions} applies it to a finite family with vector sum zero.
+\item \href{\repo/blob/main/lean/FinanceSharp.lean}{\code{FinanceSharp.lean}} imports the directions file, expresses
+the law with Euclidean unit vectors, and proves the cube bound and all
+copy counts in \code{FinanceSharp.sharp} and \code{FinanceSharp.all\_counts}.
+\end{itemize}
+
+A separate \href{https://github.com/lefttosolve2/open-math-agents/pull/385649}{Open Math Agents reduction}
+by \code{@JasonZhu314} includes a related Lipschitz-test criterion,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/386153}{formalized by \code{@chrisneeley}}.
+The proofs here do not depend on those files.
+
+The recorded compilations and module-level kernel replays use an
+imported Mathlib environment. The reported axioms for the main results are
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}. The
+formalization uses the Gaussian argument. It does not cover
+Corollary~\ref{cor:scales} or the spherical proof in
+Section~\ref{sec:sphere}. The checks do not constitute a rebuild of all dependencies,
+upstream acceptance or independent human peer review.
+
+\paragraph{AI assistance.}
+AI assistants contributed to the mathematical exploration, proof
+development, Lean formalization, verification scripts and writing of
+this preprint. No claim of publication priority is made.
+
+\clearpage
+\begingroup
+\normalsize
+\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}
