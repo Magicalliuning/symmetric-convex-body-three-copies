@@ -7,9 +7,9 @@
 \definecolor{link}{RGB}{15,87,104}
 \usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
   pdfauthor={Liuning Peng},
-  pdftitle={Three uniform copies of a symmetric convex body from one random matrix},
+  pdftitle={Three-column random matrix representations and complete mixability for symmetric convex bodies},
   pdfsubject={Complete mixability and random linear maps},
-  pdfkeywords={convex bodies, complete mixability, coupling, Gaussian integrals, Lean}]{hyperref}
+  pdfkeywords={convex bodies, complete mixability, even log-concave densities, couplings, random matrices, Lean}]{hyperref}
 \urlstyle{same}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -38,88 +38,144 @@
 \displaywidowpenalty=8000
 \raggedbottom
 \pagestyle{myheadings}
-\markright{\small\textcolor{ink}{Liuning Peng\quad$\vert$\quad Uniform copies of a symmetric convex body}}
+\markright{\small\textcolor{ink}{Liuning Peng\quad$\vert$\quad Three-column representations for symmetric convex bodies}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-  {\color{ink}\LARGE\bfseries Three uniform copies of a symmetric\\[3pt]
-   convex body from one random matrix\par}
+  {\color{ink}\Large\bfseries Three-column random matrix representations\\[3pt]
+   and complete mixability for symmetric convex bodies\par}
   \vspace{12pt}
   {\large Liuning Peng\par}
   \vspace{4pt}
   {\small \href{https://orcid.org/0009-0004-2819-1782}{ORCID 0009-0004-2819-1782}
-   \quad$\vert$\quad 27 December 2026\par}
+   \quad$\vert$\quad 28 December 2026\par}
 \end{center}
 \vspace{4pt}
 \begin{abstract}
-For every origin-symmetric convex body $K\subset\R^d$ we construct a random
-$d\times3$ matrix $M$ such that $Mu$ is uniform on $K$ for every fixed
-unit vector $u\in\R^3$. Applying $M$ to the vertices of an equilateral
-triangle on the unit sphere gives three uniform points with sum zero.
-This answers Boulden's Open Problem~10.4 affirmatively. The proof lifts a
-Gaussian density to three columns. The determinant in the lift is affine
-in each rank-one perturbation, which preserves positivity through signed
-exponential approximations to closed strips. We also give a spherical
-construction for polytopes and show that three is the largest universal
-source dimension.
+For every origin-symmetric convex body $K\subset\R^d$ ($d\ge1$) we
+construct a right $O(3)$-invariant random $d\times3$ matrix $M$,
+supported on $\{M:M(B_2^3)\subseteq K\}$, such that $Mu$ is uniform on
+$K$ for every fixed unit vector $u\in\sphere$ and
+$\operatorname{Cov}(Mu,Mv)=(u\cdot v)\Sigma_K$ for all $u,v\in\R^3$.
+Applying $M$ to zero-sum configurations on $\sphere$ gives
+$n$-complete mixability for every $n\ge2$, including irreducible
+exchangeable couplings for $n=3$ and $n=4$, as well as exact
+unequal-scale joint mixability. This resolves the centrally symmetric
+branch of Wang's Open Problem~5 down to three copies in all dimensions
+(and answers Boulden's $d\ge5$ three-copy question), extends the
+three-dimensional spherical copula theorem of Perlman and Wellner from
+$[-1,1]$ to every symmetric convex body in $\R^d$, and passes via
+layer-cake mixing and tightness to every density with origin-symmetric
+convex superlevel sets (in particular every even log-concave density)
+and to normalized products of nonincreasing strip functions. The proof
+lifts a Gaussian density to three columns; the determinant in the lift
+is affine in each rank-one perturbation, which preserves positivity
+through signed exponential approximations to closed strips. We also
+derive a per-body upper bound on the source dimension (sharp at $m=3$
+for cubes and at $m=d+2$ for Euclidean balls) and give a second
+spherical construction for polytopes.
 \end{abstract}
 
 \section{A common law for all directions}\label{sec:main}
 
 Write $\nu_K=\Unif(K)$ for Lebesgue measure restricted to $K$ and
-divided by its volume $|K|$. A law is \emph{$n$-completely mixable} if
-$n$ random vectors with that law can have an almost surely constant sum.
-These copies may depend on each other. For a bounded law the constant must
-be $n$ times its mean, hence zero for $\nu_K$ when $K=-K$.
+divided by its volume $|K|$, and $\Sigma_K=\operatorname{Cov}(\nu_K)$
+for its covariance matrix (when $K=-K$, the mean of $\nu_K$ is zero).
+A law is \emph{$n$-completely mixable} if $n$ random vectors with that
+law can have an almost surely constant sum. These copies may depend on
+each other. For an integrable law the constant must be $n$ times its
+mean, hence zero for $\nu_K$ when $K=-K$. Write
+$\sphere=\{v\in\R^3:\norm{v}=1\}$ and
+$B_2^3=\{v\in\R^3:\norm{v}\le1\}$.
 
 \begin{theorem}\label{thm:main}
 Let $d\ge1$ and let $K=-K\subset\R^d$ be compact and convex with nonempty
 interior. There is a Borel probability measure $\mu$ on $\mats$ such that
-\begin{equation}\label{eq:directions}
-   (M\mapsto Mu)_\#\mu=\nu_K
-   \qquad\text{for every }u\in\sphere=\{v\in\R^3:\norm{v}=1\}.
+\begin{enumerate}
+\item[(i)] $(M\mapsto Mu)_\#\mu=\nu_K$ for every $u\in\sphere$;
+\item[(ii)] $\mu$ is right $O(3)$-invariant, hence
+\begin{equation}\label{eq:cov}
+  \operatorname{Cov}(Mu,Mv)=(u\cdot v)\,\Sigma_K
+  \qquad\text{for all }u,v\in\R^3;
 \end{equation}
+\item[(iii)] $\mu(\{M\in\mats:M(B_2^3)\subseteq K\})=1$.
+\end{enumerate}
 \end{theorem}
 
-Here $T_\#\mu$ denotes the pushforward of $\mu$ by $T$. The \emph{same}
-matrix law works for all directions. For example, the three unit vectors
+Here $T_\#\mu$ denotes the pushforward of $\mu$ by $T$, and the
+\emph{same} matrix law works for all directions. For example, the three
+unit vectors
 \begin{equation}\label{eq:triangle}
  u_1=e_1,\qquad u_2=-\tfrac12e_1+\tfrac{\sqrt3}{2}e_2,\qquad
  u_3=-\tfrac12e_1-\tfrac{\sqrt3}{2}e_2
 \end{equation}
 are $120^\circ$ apart and sum to zero. Thus $X_i=Mu_i$ has law $\nu_K$
 for each $i$, and $X_1+X_2+X_3=0$ for every realization of $M$.
-This resolves the question for $d\ge5$ posed by Boulden
-\cite[Open Problem~10.4]{boulden} and stated in Lean by
-\texttt{@nlhoahiep} for Open Math Agents \cite{oma}. The lower bound on
-$d$ is unnecessary.
 
 \subsection*{Relation to earlier work}
-Boulden gave a planar construction \cite{boulden-planar} and reported
-computer-assisted proofs for three copies in dimensions three and four
-\cite{boulden}. His result for at least four copies in higher dimensions
-uses a section representation based on Lin, Liu and Xiong
-\cite[Theorem~3.3]{llx}. The obstruction in
-\cite[Proposition~10.1]{boulden} concerns a weighted planar reduction.
-Here we impose the defining strips directly in the ambient space.
+Complete mixability for one-dimensional symmetric unimodal laws goes
+back to Gaffke and R\"uschendorf \cite{gr81}. In higher dimensions,
+Puccetti, Wang and Wang \cite{pww12} and Wang and Wang \cite{ww16}
+established results for radial and elliptical families and developed
+joint mixability, while marginal duality rests on Kellerer
+\cite{kellerer}. Wang \cite[Open Problem~5]{wang} asked whether the
+uniform law on every convex body in $\R^d$ is $n$-completely mixable
+for all $n\ge d+1$. From another direction, Perlman and Wellner
+\cite{perlman-wellner} proved that spherically symmetric distributions
+on $\R^m$ with uniform one-dimensional marginals exist if and only if
+$m\le3$ (the case $m=1$ being trivial). Theorem~\ref{thm:main} extends
+this $m=3$ existence from $[-1,1]$ to every origin-symmetric convex
+body in arbitrary dimension $d\ge1$.
 
-Wang \cite[Open Problem~5]{wang} asks about \emph{all} convex bodies and
-all $n\ge d+1$. For $d\ge3$ the three-copy question lies below that
-threshold and assumes symmetry. Kulhia \cite[Corollary~44]{kulhia} gives explicit mixes for simplices,
-and Shmalo \cite[Theorem~1.1]{shmalo}
-obtains a sufficient bound $n\ge Cd$ for an absolute constant $C$.
-We use symmetry to obtain two-sided strips. Wang's question for
-nonsymmetric bodies lies beyond this argument.
+More recently, Boulden gave a planar three-copy construction
+\cite{boulden-planar} and reported computer-assisted proofs for three
+copies in dimensions three and four \cite{boulden}. For $d\ge5$ and
+$n\ge4$, he used a three-dimensional section representation based on
+Lin, Liu and Xiong \cite[Theorem~3.3]{llx}, and listed the case
+$d\ge5$, $n=3$ as Open Problem~10.4 (formalized in Lean by
+\texttt{@nlhoahiep} \cite{oma}). The obstruction in
+\cite[Proposition~10.1]{boulden} shows that a weighted planar reduction
+fails section by section for $d\ge5$. Kulhia \cite{kulhia} constructed
+explicit mixes for simplices and special symmetric families, and Shmalo
+\cite{shmalo} obtained a linear copy bound $n\ge Cd$ for general convex
+bodies. Simultaneously with the Lean submission accompanying this paper,
+\texttt{@JasonZhu314} \cite{oma-r1} merged a reduction for Open
+Problem~10.4 applying \cite[Theorem~3.3]{llx} to product bodies $K^N$
+via a weak law of large numbers (\texttt{H2}, formalized by
+\texttt{@chrisneeley} \cite{oma-h2}), a Lipschitz separation criterion
+(\texttt{H3}, formalized by \texttt{@chrisneeley} \cite{oma-h3}), and a
+geometric section hypothesis (\texttt{H1}, sketched via \cite{llx} and
+not formalized there). By contrast, our argument imposes the defining
+strips directly in $\R^d$, requires neither \cite{llx} nor
+computer-assisted certificates, holds uniformly for all $d\ge1$, and
+establishes the stronger common matrix law in Theorem~\ref{thm:main}.
+
+Central symmetry produces two-sided strips $\{x:|v\trans x|\le1\}$,
+which preserve both rank-one quadratic updates and zero mean at every
+intermediate step. For nonsymmetric convex bodies, the standard
+$d$-simplex $\Delta_d=\{x\in\R^d:x_i\ge0,\ \sum_{i=1}^d x_i\le1\}$
+already forces $n\ge d+1$: each coordinate $X^{(1)}$ of
+$X\sim\Unif(\Delta_d)$ is nonnegative with mean $(d+1)^{-1}$, so
+$X_1+\cdots+X_n=c$ requires $c_1=n/(d+1)$, whereas
+$\Prob(X_1^{(1)}>n/(d+1))=(1-n/(d+1))^d>0$ for every $1\le n\le d$.
+Thus Wang's full Open Problem~5 for nonsymmetric bodies lies beyond
+this argument.
 
 \subsection*{Proof strategy}
 Two extra Gaussian columns turn the normalizing factor into a first power
-of a determinant. This is the reason for three columns. We first establish
-a criterion for prescribing marginals on a compact space, then use the
-determinant to verify its positivity condition. We apply the criterion
-both to the space of zero-sum triples and to a space of matrices. The
-second application imposes all the directional constraints at once.
+of a determinant. This is the reason for three columns. We first recall
+the duality criterion for prescribing marginals on a compact space,
+then use the determinant to verify its positivity condition. We apply
+the criterion to the space of zero-sum triples and to a space of
+matrices; the second application imposes all directional constraints
+at once, and right averaging over $O(3)$ gives~\eqref{eq:cov}.
 
 \section{Positive representation on compact spaces}\label{sec:rep}
+
+The criterion below is a compact special case of Kellerer's marginal
+duality \cite{kellerer} (see also \cite{ww16} for complete mixability).
+We include the short Hahn--Banach and Riesz proof for completeness and
+to match the Lean formalization.
 
 \begin{lemma}\label{lem:representation}
 Let $T$ be a nonempty compact metric space, $D$ a real vector space,
@@ -281,7 +337,11 @@ marginals.
 With $m'$ columns the corresponding Gaussian factor would be
 $(\det Q)^{(m'-1)/2}$ up to a constant. For $m'=3$ the affine identity
 \eqref{eq:affine} handles each rank-one update with just two quantities,
-the cutoff and its first derivative.
+the cutoff and its first derivative. Equivalently, the lift acts on
+$\prod_{j=1}^m h_j(s_j)$ via the multi-affine differential operator
+$\det\bigl(\eps I_d+\sum_{j=1}^m v_jv_j\trans(-\partial_{s_j})\bigr)$.
+This is the Gaussian counterpart of the dimensional-reduction determinant
+mechanism in Section~\ref{sec:sphere} \cite{mp,helmuth}.
 
 \subsection{Closed strips and the three limits}
 
@@ -390,28 +450,82 @@ Proposition~\ref{prop:transfer},
 \[
     |K|\,I(F,H)=\int_K F\,dx=\int_K\widetilde F\,dx\ge0 .
 \]
-Lemma~\ref{lem:representation} now gives a single probability on $T$.
-Regard it as a matrix law $\mu$ by inclusion. Testing each generating
-pair yields $\int\phi(Mu)\,d\mu(M)=\int\phi\,d\nu_K$ for every $u$
-and every bounded continuous $\phi$. These tests determine the law on $\R^d$, proving~\eqref{eq:directions}.
+Lemma~\ref{lem:representation} now gives a single probability $\mu_0$ on
+$T$. Regard it as a matrix law by inclusion. Testing each generating
+pair yields $\int\phi(M_0u)\,d\mu_0(M_0)=\int\phi\,d\nu_K$ for every
+$u\in\sphere$ and every bounded continuous $\phi$. These tests determine
+the law on $\R^d$, proving~(i) for $\mu_0$.
+
+For~(ii), let $M_0\sim\mu_0$ and let $O$ be Haar-distributed on $O(3)$,
+independent of $M_0$. Let $\mu$ be the law of $M=M_0O$. Right invariance
+of Haar measure makes $\mu$ right $O(3)$-invariant. Conditioning on $O$
+preserves~(i), since $Ou\in\sphere$ for every $u\in\sphere$ and $M_0$ is
+independent of $O$. Since $\nu_K$ is bounded and symmetric, every $Mu$
+is square-integrable with mean zero. For fixed $a,b\in\R^d$, set
+$C_{ab}=\E[(M\trans a)(M\trans b)\trans]\in\R^{3\times3}$. For every
+$Q\in O(3)$, right invariance $MQ\stackrel{d}{=}M$ gives
+$Q\trans C_{ab}Q=C_{ab}$. Choosing $Q$ to be diagonal sign flips forces
+all off-diagonal entries of $C_{ab}$ to vanish, and choosing $Q$ to be
+permutation matrices forces all diagonal entries to coincide. Hence
+$C_{ab}=c_{ab}I_3$ for a scalar $c_{ab}$, and evaluating
+$e_1\trans C_{ab}e_1=\E[(a\trans Me_1)(b\trans Me_1)]=a\trans\Sigma_K b$
+identifies $c_{ab}$. For all $u,v\in\R^3$ and $a,b\in\R^d$,
+\[
+ a\trans\operatorname{Cov}(Mu,Mv)b
+  =\E[(u\trans M\trans a)(v\trans M\trans b)]
+  =u\trans C_{ab}v
+  =(u\cdot v)\,a\trans\Sigma_K b,
+\]
+which gives~\eqref{eq:cov}.
+
+For~(iii), let $D_0\subset\sphere$ be a countable dense subset.
+By~(i), the event $\bigcap_{u\in D_0}\{M\in\mats:Mu\in K\}$ has
+$\mu$-probability~$1$. For any $M$ in this event, continuity of
+$u\mapsto Mu$ and closedness of $K$ give $M(\sphere)\subseteq K$, and
+convexity of $K$ gives $M(B_2^3)\subseteq K$ because $B_2^3$ is the
+convex hull of $\sphere$. In particular, $\{M\in\mats:M(B_2^3)\subseteq K\}$
+equals the displayed countable intersection and is therefore Borel with
+$\mu$-measure~$1$.
 \end{proof}
 
-For this law, almost surely $M$ maps the entire Euclidean unit ball into
-$K$. Indeed, intersect the full-measure events $Mu\in K$ for a countable
-dense set of directions, then use continuity and closedness to cover
-$\sphere$. Convexity fills the ball. For $d>3$ each image has dimension at most three, yet each
-directional marginal is full-dimensional.
+When $d>3$, each realization of $M$ maps $B_2^3$ to an inscribed
+ellipsoid (possibly degenerate) of dimension at most three inside $K$,
+yet every directional marginal $Mu$ is full-dimensional.
 
-\section{Copy counts, scales and the dimension bound}\label{sec:sharp}
+\section{Corollaries, unimodal densities and the dimension bound}\label{sec:sharp}
 
 \begin{corollary}\label{cor:counts}
-For every integer $n\ge2$, $\nu_K$ is $n$-completely mixable.
+Let $K$ and $M\sim\mu$ be as in Theorem~\ref{thm:main}. For any unit
+vectors $u_1,\ldots,u_n\in\sphere$, the tuple $(Mu_1,\ldots,Mu_n)$ has
+marginals $\nu_K$ and block covariance $G\otimes\Sigma_K$, where
+$G_{ij}=u_i\cdot u_j$. Consequently:
+\begin{enumerate}
+\item[(i)] For every integer $n\ge2$, $\nu_K$ is $n$-completely mixable.
+\item[(ii)] Choosing $u_1,\ldots,u_n\in\sphere$ to be the vertices of an
+equilateral triangle ($n=3$) or a regular tetrahedron ($n=4$) yields an
+exchangeable zero-sum coupling with pairwise cross-covariance
+$-\frac{1}{n-1}\Sigma_K$ such that no nonempty proper subset of the
+variables sums to zero with positive probability.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-For $n=2r$ take $r$ antipodal pairs on $\sphere$. For $n=2r+3$ take
-\eqref{eq:triangle} and append $r$ antipodal pairs. In each case the
-directions sum to zero. Applying the same random matrix to all of them
-gives the required copies. Directions may be repeated.
+The marginal and covariance assertions follow immediately from
+Theorem~\ref{thm:main}(i)--(ii). For~(i), take $r$ antipodal pairs on
+$\sphere$ when $n=2r$, and take~\eqref{eq:triangle} together with $r$
+antipodal pairs when $n=2r+3$; in each case the directions sum to zero
+(repetitions are permitted).
+
+For~(ii), the vertex set of either the equilateral triangle or the
+regular tetrahedron centered at the origin sums to zero, satisfies
+$u_i\cdot u_j=-\frac{1}{n-1}$ for $i\ne j$, and has full permutation
+symmetry realized by orthogonal maps in $O(3)$. Right $O(3)$-invariance
+of $M$ therefore makes $(Mu_1,\ldots,Mu_n)$ exchangeable. For every
+nonempty proper subset $S\subsetneq\{1,\ldots,n\}$, put
+$w_S=\sum_{i\in S}u_i$. One checks directly that $\norm{w_S}=1$ when
+$|S|\in\{1,n-1\}$, and $\norm{w_S}=\sqrt{2+2(-1/3)}=2/\sqrt{3}$ when
+$n=4$ and $|S|=2$. Thus $w_S\ne0$, so
+$\sum_{i\in S}Mu_i=Mw_S\stackrel{d}{=}\norm{w_S}X$ with $X\sim\nu_K$,
+which assigns probability~$0$ to the origin.
 \end{proof}
 
 The argument also allows unequal scales. Kulhia \cite[Theorem~51 and Lemma~53]{kulhia}
@@ -440,35 +554,241 @@ rectangle. Its endpoints are the distance of $r$ from the old interval
 and $s_k+r$, which gives the formula by induction. Hence we may choose
 planar vectors $w_i$ of lengths $r_i$ with sum zero and regard them as
 vectors in $\R^3$. The variables $a_i+Mw_i$ have the desired laws by
-\eqref{eq:directions}, with zero scales interpreted as point masses.
+Theorem~\ref{thm:main}(i), with zero scales interpreted as point masses.
 Their sum is $\sum_i a_i$.
 \end{proof}
 
-\begin{proposition}[Sharp universal source dimension]\label{prop:sharp}
-For each $d\ge1$, the largest integer $m$ for which every such $K$
-admits a random $d\times m$ matrix with uniform image in every unit
-direction of $\R^m$ is three.
-\end{proposition}
+\begin{theorem}[Closure, even unimodal densities and strip products]\label{thm:unimodal}
+For $d\ge1$, let $\mathcal{R}_3(\R^d)$ denote the class of Borel
+probability measures $\nu$ on $\R^d$ admitting a right $O(3)$-invariant
+Borel probability measure $\mu$ on $\mats$ such that
+$(M\mapsto Mu)_\#\mu=\nu$ for every $u\in\sphere$.
+\begin{enumerate}
+\item[(i)] The family $\{\mathcal{R}_3(\R^d)\}_{d\ge1}$ is closed
+under weak limits, independent convolutions, linear pushforwards
+($T:\R^d\to\R^{d'}$ linear maps $\mathcal{R}_3(\R^d)$ into
+$\mathcal{R}_3(\R^{d'})$), independent products
+($\mathcal{R}_3(\R^{d_1})\otimes\mathcal{R}_3(\R^{d_2})\subseteq\mathcal{R}_3(\R^{d_1+d_2})$),
+and mixtures.
+\item[(ii)] Let $f:\R^d\to[0,\infty)$ be a Borel probability density
+such that for Lebesgue-almost every $t>0$ the superlevel set
+$K_t=\{x\in\R^d:f(x)\ge t\}$ is convex and origin-symmetric. In
+particular, let $f$ be any even log-concave probability density on
+$\R^d$. Then $\nu=f\,dx\in\mathcal{R}_3(\R^d)$. Consequently $\nu$ is
+$n$-completely mixable for every $n\ge2$, and for any $a_i\in\R^d$ and
+$r_i\ge0$ ($1\le i\le n$), the laws of $a_i+r_iX$ ($X\sim\nu$) admit a
+coupling summing to $\sum_i a_i$ almost surely whenever
+$2\max_i r_i\le\sum_i r_i$ (and only then when $\E\norm{X}^2<\infty$).
+\item[(iii)] Let $v_1,\ldots,v_m\in\R^d$ and let
+$h_1,\ldots,h_m:[0,\infty)\to[0,\infty)$ be nonincreasing Borel
+functions such that
+$0<Z=\int_{\R^d}\prod_{j=1}^m h_j((v_j\trans x)^2)\,dx<\infty$.
+Then the probability measure
+$Z^{-1}\prod_{j=1}^m h_j((v_j\trans x)^2)\,dx$ belongs to
+$\mathcal{R}_3(\R^d)$.
+\end{enumerate}
+\end{theorem}
 \begin{proof}
-Theorem~\ref{thm:main} gives $m=3$. For the upper bound take
-$K=[-1,1]^d$ and let $R\in\R^m$ be the first row of a proposed matrix.
-For every unit vector $u$, $R\cdot u$ is uniform on $[-1,1]$.
-Intersecting the events $|R\cdot u|\le1$ over a countable dense subset
-of the unit sphere and using continuity gives $\norm{R}\le1$ almost
-surely. On the other hand,
+We first prove~(i). Suppose $\nu_k\in\mathcal{R}_3(\R^d)$ converges
+weakly to $\nu$, with representing laws $\mu_k$. Writing
+$\norm{M}_F=(\sum_{\ell=1}^3\norm{Me_\ell}^2)^{1/2}$ for the Frobenius
+norm, the union bound yields
+\begin{equation}\label{eq:tight}
+  \mu_k(\{\norm{M}_F>\sqrt{3}L\})
+    \le \sum_{\ell=1}^3 \mu_k(\{\norm{Me_\ell}>L\})
+    = 3\,\nu_k(\{\norm{x}>L\})
+\end{equation}
+for every $L>0$. Tightness of $\{\nu_k\}$ therefore implies tightness
+of $\{\mu_k\}$. By Prokhorov's theorem, a subsequence converges weakly
+to a Borel probability $\mu$ on $\mats$. Continuity of $M\mapsto Mu$
+and $M\mapsto MQ$ ($Q\in O(3)$) ensures that $\mu$ is right
+$O(3)$-invariant and satisfies $(M\mapsto Mu)_\#\mu=\nu$, so
+$\nu\in\mathcal{R}_3(\R^d)$.
+
+For independent $M_1,M_2$ representing $\nu_1,\nu_2\in\mathcal{R}_3(\R^d)$,
+the sum $M_1+M_2$ is right $O(3)$-invariant and maps $u\in\sphere$ to
+$M_1u+M_2u\sim\nu_1*\nu_2$. For a linear map $T:\R^d\to\R^{d'}$ and
+$M$ representing $\nu$, the matrix $TM$ is right $O(3)$-invariant and
+maps $u$ to $T(Mu)\sim T_\#\nu$. For independent $M_1\in\R^{d_1\times3}$
+and $M_2\in\R^{d_2\times3}$ representing $\nu_1$ and $\nu_2$, stacking
+the rows into $M=\bigl(\begin{smallmatrix}M_1\\M_2\end{smallmatrix}\bigr)$
+yields a right $O(3)$-invariant law mapping $u$ to
+$(M_1u,M_2u)\sim\nu_1\otimes\nu_2$. For mixtures, write
+$\mathcal{P}_{O(3)}(\mats)$ for the closed (hence Polish) subspace of
+right $O(3)$-invariant Borel probabilities on $\mats$, and consider the
+continuous marginal map $\Psi(\mu)=(M\mapsto Me_1)_\#\mu$ into the
+Polish space $\mathcal{P}(\R^d)$. By~\eqref{eq:tight} and Prokhorov's theorem, $\Psi$ is proper: every
+fiber $\Psi^{-1}(\nu)$ is compact, $\Psi$ maps closed sets to closed
+sets, and in particular $\mathcal{R}_3(\R^d)=\Psi(\mathcal{P}_{O(3)}(\mats))$
+is closed. Since open subsets of a metric space are countable unions of
+closed sets, the inverse multifunction $\nu\mapsto\Psi^{-1}(\nu)$ is
+Borel weakly measurable, so the Kuratowski--Ryll-Nardzewski theorem
+provides a Borel selector $\nu\mapsto\mu_\nu\in\Psi^{-1}(\nu)$ on
+$\mathcal{R}_3(\R^d)$. Given any probability space $(\Theta,\pi)$ and
+measurable family $\theta\mapsto\nu_\theta\in\mathcal{R}_3(\R^d)$, the
+mixture $\mu=\int_\Theta\mu_{\nu_\theta}\,d\pi(\theta)$ lies in
+$\mathcal{P}_{O(3)}(\mats)$ and represents $\int_\Theta\nu_\theta\,d\pi(\theta)$.
+
+Next note a geometric fact used in both~(ii) and~(iii). Let
+$C\subset\R^d$ be a bounded, convex, origin-symmetric set with $|C|>0$.
+Positive volume forces $C$ to contain $d+1$ affinely independent
+points, hence a $d$-simplex with nonempty interior. If a ball
+$B(a,\delta)$ lies in $C$, symmetry puts $B(-a,\delta)$ in $C$, and
+convexity puts $B(0,\delta)$ in $C$. For any $\lambda\in(0,1)$ and
+$x\in\overline{C}$, choosing $y\in C$ with
+$\norm{x-y}<(1-\lambda)\delta/\lambda$ gives
+$\lambda x=\lambda y+(1-\lambda)\bigl(\frac{\lambda}{1-\lambda}(x-y)\bigr)\in C$.
+Thus $\lambda\overline{C}\subseteq C\subseteq\overline{C}$, so
+$\lambda^d|\overline{C}|\le|C|\le|\overline{C}|$. Letting
+$\lambda\uparrow1$ yields $|\overline{C}\setminus C|=0$, and
+$\overline{C}$ is an origin-symmetric convex body.
+
+To prove~(ii), let $B_R=\{x\in\R^d:\norm{x}\le R\}$, put
+$Z_R=\int_{B_R}f(x)\,dx$, and take $R$ large enough that $Z_R>0$. Set
+$f_R=Z_R^{-1}f\ind_{B_R}$ and $T_R=\{M\in\mats:Me_\ell\in B_R,\ 1\le\ell\le3\}$.
+Define $D$, $A(F,H)=H|_{T_R}$, and $I(F,H)=\int_{B_R}Ff_R\,dx$ as in
+the proof of Theorem~\ref{thm:main}. If $H\ge0$ on $T_R$, let
+$J=\norm{H}_\infty\ind_{B_R^c}$, $\widetilde H(M)=H(M)+\sum_{\ell=1}^3 J(Me_\ell)$,
+and $\widetilde F=F+3J$. Then $(\widetilde F,\widetilde H)$ is matched
+with $\widetilde H\ge0$ everywhere, and $\widetilde F=F$ on $B_R$.
+Since $(x,t)\mapsto\ind_{\{f(x)\ge t\}}$ is jointly Borel measurable and
+$\int_0^\infty\int_{B_R}|\widetilde F(x)|\ind_{\{f(x)\ge t\}}\,dx\,dt
+=\int_{B_R}|\widetilde F(x)|f(x)\,dx\le\norm{\widetilde F}_\infty Z_R<\infty$,
+Fubini's theorem gives
 \[
-   1\ge \E\norm{R}^2
-    =\sum_{j=1}^m \E R_j^2
-    =\frac{m}{2}\int_{-1}^{1}t^2\,dt=\frac m3 .
+ Z_R\,I(F,H)
+   =\int_{B_R}\widetilde F(x)f(x)\,dx
+   =\int_0^\infty\!\left(\int_{K_t\cap B_R}\widetilde F(x)\,dx\right)dt .
 \]
-Thus $m\le3$.
+For almost every $t>0$, the set $C=K_t\cap B_R$ is bounded, convex, and
+origin-symmetric. If $|C|=0$ the inner integral vanishes; if $|C|>0$,
+the observation above and Proposition~\ref{prop:transfer} applied to
+$\overline{C}$ give $\int_C\widetilde F\,dx=\int_{\overline{C}}\widetilde F\,dx\ge0$.
+Hence $I(F,H)\ge0$. Lemma~\ref{lem:representation} and independent
+right multiplication by Haar-distributed $O\in O(3)$ yield
+$f_R\,dx\in\mathcal{R}_3(\R^d)$. As $R\to\infty$, dominated convergence
+gives $f_R\to f$ in $L^1(\R^d)$, so $f_R\,dx\to f\,dx$ weakly; part~(i)
+concludes that $f\,dx\in\mathcal{R}_3(\R^d)$. In particular, if $f$ is
+even and log-concave, every superlevel set $\{f\ge t\}$ is convex and
+origin-symmetric. The consequences for $n$-complete mixability and
+unequal scales follow from the proofs of Corollaries~\ref{cor:counts}
+and~\ref{cor:scales} (when $0<\E\norm{X}^2<\infty$, the $L^2$ triangle
+inequality gives necessity).
+
+For~(iii), write $f(x)=Z^{-1}\prod_{j=1}^m h_j((v_j\trans x)^2)$, put
+$Z_R=\int_{B_R}f\,dx$, and repeat the truncation argument above with
+$T_R$. Using $h_j(s)=\int_0^\infty\ind_{\{h_j(s)>u_j\}}\,du_j$ for each
+factor, set
+$P(u)=\bigcap_{j=1}^m\{x\in\R^d:h_j((v_j\trans x)^2)>u_j\}$ for
+$u=(u_1,\ldots,u_m)\in(0,\infty)^m$. Because each $h_j$ is
+nonincreasing and $x\mapsto(v_j\trans x)^2$ is convex and even, every
+$P(u)$ is convex and origin-symmetric (possibly empty). Moreover,
+$(x,u)\mapsto\ind_{P(u)}(x)$ is jointly Borel measurable and
+$\int_{(0,\infty)^m}\int_{B_R}|\widetilde F(x)|\ind_{P(u)}(x)\,dx\,du
+\le\norm{\widetilde F}_\infty ZZ_R<\infty$. By Fubini's theorem,
+\[
+ ZZ_R\,I(F,H)
+   =\int_{(0,\infty)^m}\!\left(\int_{P(u)\cap B_R}\widetilde F(x)\,dx\right)du\ge0,
+\]
+applying Proposition~\ref{prop:transfer} to $\overline{P(u)\cap B_R}$
+whenever $|P(u)\cap B_R|>0$. Lemma~\ref{lem:representation}, right
+$O(3)$-averaging, and the limit $R\to\infty$ via part~(i) yield
+$f\,dx\in\mathcal{R}_3(\R^d)$.
 \end{proof}
 
-This is the row version of the spherical copula obstruction of Perlman
-and Wellner \cite[Proposition~2.2]{perlman-wellner}. In fact all
-one-dimensional projections determine a law, so the law of $R$ is
-rotation invariant. The bound concerns the number of columns. As
-Corollary~\ref{cor:counts} shows, the number of copies is unbounded.
+Part~(iii) reaches beyond unimodal laws. For example, on $\R^2$ the
+normalized density $f(x_1,x_2)\propto(1+x_1^2)^{-1}(1+x_2^2)^{-1}(1+(x_1+x_2)^2)^{-1}$
+is neither a product law nor unimodal (the points $(4,0)$ and $(0,4)$
+lie in $\{f\ge c\}$ for $c$ corresponding to product value $289$, while
+their midpoint $(2,2)$ gives value $425>289$), yet belongs to
+$\mathcal{R}_3(\R^2)$ by Theorem~\ref{thm:unimodal}(iii).
+
+\begin{proposition}[Source dimension bound, cubes and Euclidean balls]\label{prop:sharp}
+Let $d\ge1$ and let $K=-K\subset\R^d$ be a compact convex body with
+nonempty interior. Write $h_K(a)=\sup_{x\in K}a\trans x$ for its support
+function.
+\begin{enumerate}
+\item[(i)] If there exists a random $d\times m$ matrix $M$ with
+$Mu\sim\nu_K$ for every unit vector $u\in\R^m$, then
+\begin{equation}\label{eq:dimbound}
+  m\le \inf_{a\in\R^d\setminus\{0\}}
+       \frac{h_K(a)^2}{\E_{X\sim\nu_K}[(a\trans X)^2]}.
+\end{equation}
+\item[(ii)] The right-hand side of~\eqref{eq:dimbound} is at least~$3$
+for every such $K$, with equality for $K=[-1,1]^d$. In particular,
+$3$ is the largest integer $m$ for which every origin-symmetric convex
+body in $\R^d$ admits a random $d\times m$ matrix with uniform image in
+every unit direction of $\R^m$.
+\item[(iii)] For the Euclidean unit ball $B_2^d=\{x\in\R^d:\norm{x}\le1\}$,
+the bound~\eqref{eq:dimbound} gives $m\le d+2$, and this value is sharp:
+taking $M$ to be the first $d$ rows of a Haar-random orthogonal matrix
+in $O(d+2)$ yields $Mu\sim\Unif(B_2^d)$ for every unit vector
+$u\in\R^{d+2}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For~(i), fix $a\in\R^d\setminus\{0\}$; since $0\in\operatorname{int}K$,
+we have $h_K(a)>0$ and $\E[(a\trans X)^2]>0$. Set
+$R_a=h_K(a)^{-1}M\trans a\in\R^m$. For every unit vector $u\in\R^m$,
+$R_a\cdot u=h_K(a)^{-1}a\trans(Mu)$ has the law of $h_K(a)^{-1}a\trans X$,
+which lies in $[-1,1]$ almost surely by symmetry. Intersecting the
+events $|R_a\cdot u|\le1$ over a countable dense subset of the unit
+sphere in $\R^m$ and using continuity gives $\norm{R_a}\le1$ almost
+surely. Taking expectations gives
+\[
+ 1\ge \E\norm{R_a}^2
+  =\sum_{j=1}^m \E[(R_a)_j^2]
+  =m\,h_K(a)^{-2}\E[(a\trans X)^2],
+\]
+proving~\eqref{eq:dimbound}.
+
+For~(ii), fix $a\ne0$ and put $Y=h_K(a)^{-1}a\trans X\in[-1,1]$. If
+$d=1$, then $Y\sim\Unif([-1,1])$ and $\E[Y^2]=1/3$. If $d\ge2$, the
+density $p$ of $Y$ is proportional to the $(d-1)$-dimensional volume of
+the slice $K\cap\{x:a\trans x=th_K(a)\}$. By symmetry $p$ is even, and
+by the Brunn--Minkowski inequality $p^{1/(d-1)}$ is concave on $[-1,1]$.
+For $0\le s<t\le1$, writing $s$ as a convex combination of $t$ and $-t$
+gives $p(s)^{1/(d-1)}\ge p(t)^{1/(d-1)}$, so $p$ is nonincreasing on
+$[0,1]$. Chebyshev's integral inequality therefore yields
+\[
+ \int_0^1 t^2p(t)\,dt
+  \le \left(\int_0^1 t^2\,dt\right)\left(\int_0^1 p(t)\,dt\right)
+  =\frac13\cdot\frac12=\frac16,
+\]
+whence $\E[Y^2]=2\int_0^1 t^2p(t)\,dt\le1/3$ and the ratio
+in~\eqref{eq:dimbound} is at least~$3$. For $K=[-1,1]^d$ and $a=e_1$,
+$Y\sim\Unif([-1,1])$ gives equality, so $m\le3$; combined with
+Theorem~\ref{thm:main}, this identifies $3$ as the sharp universal
+source dimension.
+
+For~(iii), let $X\sim\Unif(B_2^d)$. Then $h_{B_2^d}(e_1)=1$, and
+$\norm{X}$ has density $dr^{d-1}$ on $[0,1]$, so
+$\E\norm{X}^2=\int_0^1 dr^{d+1}\,dr=d/(d+2)$. Coordinate symmetry gives
+$\E[X_1^2]=1/(d+2)$, so~\eqref{eq:dimbound} yields $m\le d+2$.
+Conversely, let $M\in\R^{d\times(d+2)}$ consist of the first $d$ rows
+of a Haar-random $O\in O(d+2)$. For any unit vector $u\in\R^{d+2}$,
+$Ou$ is uniform on $S^{d+1}$ and therefore has the law of
+$Z/\norm{Z}$, where $Z=(Z_1,Z_2)\sim\mathcal{N}(0,I_{d+2})$ with
+$Z_1\in\R^d$ and $Z_2\in\R^2$. Thus
+$Mu\stackrel{d}{=}Z_1/\sqrt{A+B}$, where $A=\norm{Z_1}^2$ and
+$B=\norm{Z_2}^2$ are independent with $A\sim\operatorname{Gamma}(d/2,1/2)$
+and $B\sim\operatorname{Exp}(1/2)$. For every $r\in(0,1)$,
+\[
+ \Prob(\norm{Mu}\le r)
+   =\Prob\!\left(B\ge\frac{1-r^2}{r^2}A\right)
+   =\E\!\left[\exp\!\left(-\frac{1-r^2}{2r^2}A\right)\right]
+   =\left(1+\frac{1-r^2}{r^2}\right)^{-d/2}
+   =r^d .
+\]
+Since $Z_1/\norm{Z_1}$ is uniform on $S^{d-1}$ and independent of
+$(A,B)$, it follows that $Mu\sim\Unif(B_2^d)$.
+\end{proof}
+
+Equation~\eqref{eq:dimbound} is the support-function version of the
+second-moment obstruction for spherical copulas in Perlman and Wellner
+\cite[Proposition~2.2]{perlman-wellner}. The bound limits the number of
+columns $m$; as Corollary~\ref{cor:counts} shows, the number of copies
+$n$ is unbounded.
 
 \section{A spherical construction for polytopes}\label{sec:sphere}
 
@@ -648,27 +968,38 @@ the law with Euclidean unit vectors, and proves the cube bound and all
 copy counts in \code{FinanceSharp.sharp} and \code{FinanceSharp.all\_counts}.
 \end{itemize}
 
-A separate \href{https://github.com/lefttosolve2/open-math-agents/pull/385649}{Open Math Agents reduction}
-by \code{@JasonZhu314} includes a related Lipschitz-test criterion,
-\href{https://github.com/lefttosolve2/open-math-agents/pull/386153}{formalized by \code{@chrisneeley}}.
-The proofs here do not depend on those files.
+A separate Open Math Agents reduction by \code{@JasonZhu314}
+\cite{oma-r1} uses product bodies $K^N$ and the three-dimensional
+section theorem of Lin, Liu and Xiong \cite[Theorem~3.3]{llx}, reducing
+the problem to three hypotheses: a geometric section bound (\code{H1},
+sketched via \cite{llx} and not formalized there as of 28 December
+2026), a one-sided weak law of large numbers (\code{H2}, formalized by
+\code{@chrisneeley} \cite{oma-h2}), and a Lipschitz separation
+criterion (\code{H3}, formalized by \code{@chrisneeley} \cite{oma-h3}).
+The proofs here do not depend on those files or on \cite{llx}.
 
 The recorded compilations and module-level kernel replays use an
 imported Mathlib environment. The reported axioms for the main results are
 \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The
-formalization uses the Gaussian argument. It does not cover
-Corollary~\ref{cor:scales} or the spherical proof in
-Section~\ref{sec:sphere}. The checks do not constitute a rebuild of all dependencies,
-upstream acceptance or independent human peer review.
+Lean files cover Theorem~\ref{thm:main}(i), the $n$-complete
+mixability statement in Corollary~\ref{cor:counts}(i), and the
+universal cube bound $m\le3$ in Proposition~\ref{prop:sharp}(ii). They
+do not cover right $O(3)$-invariance or~\eqref{eq:cov},
+Theorem~\ref{thm:main}(iii), Corollary~\ref{cor:counts}(ii),
+Corollary~\ref{cor:scales}, Theorem~\ref{thm:unimodal}, the general
+per-body and Euclidean ball parts of Proposition~\ref{prop:sharp}, or
+the spherical proof in Section~\ref{sec:sphere}. The checks do not
+constitute a rebuild of all dependencies, upstream acceptance or
+independent human peer review.
 
 \paragraph{AI assistance.}
 AI assistants contributed to the mathematical exploration, proof
 development, Lean formalization, verification scripts and writing of
 this preprint. No claim of publication priority is made.
 
-\clearpage
+\vspace{6pt}
 \begingroup
-\normalsize
+\small
 \raggedright
 \bibliographystyle{plain}
 \bibliography{refs}
